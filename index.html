@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flipkart — Online Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════ RESET ═══════════════════ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f1f3f6;
+      color: #212121;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+
+    /* ═══════════════════ HEADER ═══════════════════ */
+    .hdr {
+      position: sticky; top: 0; z-index: 100;
+      background: #2874f0; color: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,.15);
+    }
+    .hdr-inner {
+      display: flex; align-items: center; gap: 12px;
+      max-width: 1248px; height: 56px; margin: 0 auto; padding: 0 16px;
+    }
+    .brand {
+      display: flex; flex-direction: column; color: #fff;
+      text-decoration: none; font-style: italic; font-weight: 700;
+      line-height: 1.1; margin-right: 6px; flex-shrink: 0;
+    }
+    .brand-main { font-size: 1.15rem; letter-spacing: -.02em; }
+    .brand-tag {
+      display: flex; align-items: center; gap: 3px;
+      font-size: .63rem; font-weight: 400; font-style: normal;
+    }
+    .brand-tag em { color: #ffe500; font-style: italic; font-weight: 700; }
+
+    .search {
+      flex: 1; display: flex; align-items: center;
+      max-width: 560px; height: 36px;
+      background: #fff; border-radius: 2px; padding: 0 12px;
+    }
+    .search input {
+      flex: 1; border: none; outline: none; background: transparent;
+      font-size: .9rem; color: #212121;
+    }
+    .search input::placeholder { color: #878787; }
+    .search button {
+      border: none; background: none; cursor: pointer;
+      font-size: 1rem; color: #2874f0;
+    }
+
+    .hdr-btn {
+      background: none; border: none; color: #fff;
+      font-size: .9rem; font-weight: 500; padding: 8px 12px;
+      border-radius: 2px; cursor: pointer; white-space: nowrap;
+      transition: background .15s ease;
+    }
+    .hdr-btn:hover { background: rgba(255,255,255,.14); }
+
+    .hdr-cart {
+      display: flex; align-items: center; gap: 6px;
+      background: none; border: none; color: #fff;
+      font-size: .9rem; font-weight: 500; padding: 8px 12px;
+      cursor: pointer; border-radius: 2px;
+      transition: background .15s ease;
+    }
+    .hdr-cart:hover { background: rgba(255,255,255,.14); }
+    .cart-count {
+      display: inline-block; min-width: 20px; padding: 0 6px;
+      background: #ff6161; color: #fff;
+      font-size: .72rem; font-weight: 700; border-radius: 999px;
+      text-align: center;
+    }
+
+    /* ═══════════════════ CATEGORY STRIP ═══════════════════ */
+    .categories-strip {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding: 12px 16px; background: #fff;
+      border-bottom: 1px solid #e0e0e0; scrollbar-width: none;
+    }
+    .categories-strip::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      flex-shrink: 0; padding: 6px 14px;
+      border: 1px solid #e0e0e0; border-radius: 999px;
+      background: #fff; color: #2874f0;
+      font-size: .85rem; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .cat-chip:hover { background: #e8f0fe; border-color: #2874f0; }
+    .cat-chip.active { background: #2874f0; color: #fff; border-color: #2874f0; }
+
+    /* ═══════════════════ BANNER ═══════════════════ */
+    .banner { max-width: 1248px; margin: 16px auto; padding: 0 16px; }
+    .banner-inner {
+      display: flex; align-items: center; min-height: 260px;
+      padding: 40px; border-radius: 8px;
+      background: linear-gradient(120deg,#2874f0 0%,#1e5fcc 55%,#12408f 100%);
+      color: #fff; position: relative; overflow: hidden;
+    }
+    .banner-inner::after {
+      content: ""; position: absolute; right: -60px; top: -60px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: rgba(255,255,255,.08);
+    }
+    .banner-copy { position: relative; z-index: 1; }
+    .banner-eyebrow {
+      font-size: .8rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      opacity: .9; margin-bottom: 8px;
+    }
+    .banner h2 {
+      font-size: 2.4rem; font-weight: 800;
+      line-height: 1.1; letter-spacing: -.02em;
+    }
+    .banner p { margin: 8px 0 18px; opacity: .92; font-size: .95rem; }
+
+    .btn-primary {
+      padding: 10px 26px; border: none; border-radius: 2px;
+      background: #fb641b; color: #fff;
+      font-size: .92rem; font-weight: 600; cursor: pointer;
+      transition: background .2s ease, transform .12s ease;
+    }
+    .btn-primary:hover { background: #e85a15; }
+    .btn-primary:active { transform: scale(.97); }
+
+    /* ═══════════════════ SECTIONS ═══════════════════ */
+    .section { max-width: 1248px; margin: 16px auto; padding: 0 16px; }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h3 { font-size: 1.2rem; font-weight: 600; }
+    .link {
+      border: none; background: none; color: #2874f0;
+      font-size: .85rem; font-weight: 600; cursor: pointer;
+    }
+    .link:hover { text-decoration: underline; }
+
+    /* ═══════════════════ PRODUCT CARD ═══════════════════ */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .product-card {
+      display: flex; flex-direction: column; padding: 12px;
+      background: #fff; border-radius: 4px; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+      transition: box-shadow .2s ease, transform .15s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.13);
+    }
+    .product-img {
+      display: grid; place-items: center; aspect-ratio: 1;
+      margin-bottom: 10px; overflow: hidden;
+      background: #f8f8f8; border-radius: 4px;
+    }
+    .product-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.06); }
+
+    .product-info { display: flex; flex-direction: column; flex: 1; }
+    .product-info h4 { font-size: .8rem; font-weight: 500; color: #212121; }
+    .product-name {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; min-height: 2.4em; margin: 4px 0;
+      font-size: .85rem; color: #212121;
+    }
+    .product-rating { display: flex; align-items: center; gap: 5px; margin: 4px 0; }
+    .rating-badge {
+      padding: 2px 6px; border-radius: 3px;
+      background: #388e3c; color: #fff;
+      font-size: .7rem; font-weight: 700;
+    }
+    .rating-count { font-size: .74rem; color: #878787; }
+    .product-price {
+      display: flex; align-items: baseline; flex-wrap: wrap;
+      gap: 6px; margin: 4px 0 10px;
+    }
+    .price { font-size: 1rem; font-weight: 700; color: #212121; }
+    .mrp { font-size: .78rem; color: #878787; text-decoration: line-through; }
+    .off { font-size: .78rem; font-weight: 600; color: #388e3c; }
+
+    .card-add-btn {
+      margin-top: auto; padding: 7px 0;
+      border: 1px solid #2874f0; border-radius: 2px;
+      background: #fff; color: #2874f0;
+      font-size: .78rem; font-weight: 600; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .card-add-btn:hover { background: #2874f0; color: #fff; }
+
+    /* ═══════════════════ LISTING VIEW ═══════════════════ */
+    .listing-layout {
+      display: grid; grid-template-columns: 240px 1fr; gap: 16px;
+      max-width: 1248px; margin: 16px auto; padding: 0 16px;
+    }
+    .filters {
+      position: sticky; top: 72px; height: fit-content;
+      padding: 16px; background: #fff; border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .filters h3 { font-size: 1rem; margin-bottom: 6px; }
+    .filter-group { padding: 12px 0; border-top: 1px solid #f0f0f0; }
+    .filter-group h4 {
+      font-size: .82rem; font-weight: 600;
+      margin-bottom: 8px; color: #212121;
+    }
+    .filter-group label {
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 0; font-size: .82rem; color: #555; cursor: pointer;
+    }
+
+    .listing-main { min-width: 0; }
+    .listing-head {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 12px; padding: 12px 16px;
+      background: #fff; border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .listing-head h2 { font-size: 1.05rem; }
+    .listing-head span {
+      margin-right: auto; font-size: .83rem; color: #878787;
+    }
+    .listing-head select {
+      padding: 6px 10px; border: 1px solid #e0e0e0;
+      border-radius: 2px; background: #fff;
+      font-size: .83rem; cursor: pointer;
+    }
+    .empty {
+      grid-column: 1 / -1; padding: 48px; text-align: center;
+      color: #878787; background: #fff; border-radius: 4px;
+    }
+
+    /* ═══════════════════ DETAIL VIEW ═══════════════════ */
+    .detail-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      max-width: 1248px; margin: 16px auto; padding: 24px 16px;
+      background: #fff; border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .back-btn {
+      grid-column: 1 / -1; justify-self: start;
+      padding: 6px 14px; border: 1px solid #e0e0e0;
+      border-radius: 2px; background: #fff; color: #2874f0;
+      font-size: .83rem; font-weight: 600; cursor: pointer;
+    }
+    .back-btn:hover { background: #e8f0fe; border-color: #2874f0; }
+
+    .detail-images img {
+      width: 100%; max-height: 480px; object-fit: contain;
+      background: #f8f8f8; border-radius: 4px;
+    }
+    .detail-info h1 {
+      font-size: 1.3rem; font-weight: 500; margin-bottom: 8px;
+    }
+    .detail-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .detail-rating .rating-count { font-size: .85rem; }
+    .detail-price {
+      display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;
+    }
+    .detail-price .price { font-size: 1.8rem; }
+    .detail-price .mrp { font-size: 1rem; }
+    .detail-price .off { font-size: 1rem; }
+    .detail-delivery {
+      margin-bottom: 18px; font-size: .9rem;
+      font-weight: 500; color: #388e3c;
+    }
+    .detail-actions {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+    }
+    .btn-orange {
+      padding: 10px 26px; border: none; border-radius: 2px;
+      background: #fb641b; color: #fff;
+      font-size: .92rem; font-weight: 600; cursor: pointer;
+      transition: background .2s ease, transform .12s ease;
+    }
+    .btn-orange:hover { background: #e85a15; }
+    .btn-orange:active { transform: scale(.97); }
+    .detail-highlights h3, .detail-desc h3 {
+      font-size: 1rem; margin-bottom: 8px;
+    }
+    .detail-highlights ul { padding-left: 20px; }
+    .detail-highlights li {
+      font-size: .88rem; color: #555; margin-bottom: 5px;
+    }
+    .detail-desc { margin-top: 20px; }
+    .detail-desc p { font-size: .9rem; color: #555; line-height: 1.6; }
+
+    /* ═══════════════════ CART VIEW ═══════════════════ */
+    .cart-layout {
+      display: grid; grid-template-columns: 1fr 320px; gap: 16px;
+      max-width: 1248px; margin: 16px auto; padding: 0 16px;
+    }
+    .cart-items {
+      padding: 16px; background: #fff; border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .cart-item {
+      display: flex; gap: 16px; padding: 16px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item img {
+      width: 96px; height: 96px; object-fit: cover;
+      border-radius: 4px; flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-info h3 {
+      font-size: .95rem; font-weight: 500; margin-bottom: 4px;
+    }
+    .cart-brand { margin-bottom: 12px; font-size: .8rem; color: #878787; }
+    .cart-item-bottom {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button {
+      display: grid; place-items: center;
+      width: 28px; height: 28px;
+      border: 1px solid #e0e0e0; border-radius: 50%;
+      background: #fff; color: #2874f0;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: background .15s ease;
+    }
+    .qty button:hover { background: #e8f0fe; }
+    .remove {
+      border: none; background: none; color: #2874f0;
+      font-size: .82rem; font-weight: 600; cursor: pointer;
+    }
+    .remove:hover { text-decoration: underline; }
+
+    .cart-summary {
+      position: sticky; top: 72px; height: fit-content;
+      padding: 16px; background: #fff; border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .cart-summary h3 {
+      margin-bottom: 12px; font-size: .9rem;
+      font-weight: 500; color: #878787;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between;
+      padding: 6px 0; font-size: .88rem;
+    }
+    .green { color: #388e3c; font-weight: 600; }
+    .summary-total {
+      display: flex; justify-content: space-between;
+      margin: 8px 0; padding: 12px 0;
+      border-top: 1px dashed #e0e0e0;
+      border-bottom: 1px dashed #e0e0e0;
+      font-size: 1rem; font-weight: 700;
+    }
+    .cart-summary .btn-orange { width: 100%; margin-top: 12px; }
+
+    .empty-cart {
+      max-width: 480px; margin: 64px auto; padding: 56px 40px;
+      text-align: center; background: #fff; border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .empty-cart .emoji { font-size: 3rem; margin-bottom: 12px; }
+    .empty-cart h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .empty-cart p { margin-bottom: 20px; color: #878787; }
+
+    /* ═══════════════════ TOAST ═══════════════════ */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; z-index: 1000;
+      padding: 12px 20px; border-radius: 4px;
+      background: #212121; color: #fff;
+      font-size: .9rem; font-weight: 500;
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      transform: translate(-50%, 120px); opacity: 0;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* ═══════════════════ RESPONSIVE ═══════════════════ */
+    @media (max-width: 900px) {
+      .hdr-btn { display: none; }
+      .search { max-width: none; }
+      .listing-layout { grid-template-columns: 1fr; }
+      .filters { position: static; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-summary { position: static; }
+    }
+    @media (max-width: 600px) {
+      .hdr-inner { gap: 6px; }
+      .brand-main { font-size: 1rem; }
+      .brand-tag { display: none; }
+      .banner h2 { font-size: 1.6rem; }
+      .banner-inner { padding: 28px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .product-card { padding: 8px; }
+      .cart-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════ HEADER ═══════════════════ -->
+  <header class="hdr">
+    <div class="hdr-inner">
+      <a class="brand" href="#" id="brandLink">
+        <span class="brand-main">Flipkart</span>
+        <span class="brand-tag">Explore <em>Plus</em> ✨</span>
+      </a>
+
+      <div class="search">
+        <input id="searchInput" placeholder="Search for products, brands and more" autocomplete="off" />
+        <button id="searchBtn" aria-label="Search">🔍</button>
+      </div>
+
+      <button class="hdr-btn">Login</button>
+      <button class="hdr-btn">Become a Seller</button>
+      <button class="hdr-btn">More ▾</button>
+
+      <button class="hdr-cart" id="cartBtn">
+        🛒 <span class="cart-label">Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ APP ROOT ═══════════════════ -->
+  <main id="app"></main>
+
+  <!-- ═══════════════════ TOAST ═══════════════════ -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ═══════════════════════════════════════════════════════════
+       PRODUCT CATALOG
+       Images are hot-linked from Unsplash (free license).
+       Replace URLs with your own product photos anytime.
+    ═══════════════════════════════════════════════════════════ */
+    const CATALOG = [
+      // ── Mobiles ──
+      { id: 1, name: "Apple iPhone 15 (Black, 128 GB)", brand: "Apple", category: "Mobiles", price: 69999, mrp: 79900, rating: 4.6, ratings: 12840, image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=600&q=80", highlights: ["6.1 inch Super Retina XDR display", "A16 Bionic chip", "48MP Dual camera system", "128 GB internal storage"], delivery: "Free delivery by Tomorrow" },
+      { id: 2, name: "Samsung Galaxy S24 (Marble Gray, 256 GB)", brand: "Samsung", category: "Mobiles", price: 64999, mrp: 74999, rating: 4.5, ratings: 8930, image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80", highlights: ["6.2 inch Dynamic AMOLED 2X", "Exynos 2400", "50MP Triple camera", "256 GB storage"], delivery: "Free delivery by Tomorrow" },
+      { id: 3, name: "OnePlus 12R (Cool Blue, 128 GB)", brand: "OnePlus", category: "Mobiles", price: 39999, mrp: 42999, rating: 4.4, ratings: 5620, image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80", highlights: ["6.78 inch LTPO AMOLED", "Snapdragon 8 Gen 2", "50MP Triple camera", "5500mAh battery"], delivery: "Free delivery by Tomorrow" },
+
+      // ── Laptops ──
+      { id: 4, name: "HP Pavilion 15 (Intel Core i5, 16GB RAM)", brand: "HP", category: "Laptops", price: 58990, mrp: 69990, rating: 4.3, ratings: 3210, image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80", highlights: ["15.6 inch FHD display", "Intel Core i5 13th Gen", "16GB DDR4 RAM", "512GB SSD"], delivery: "Free delivery in 2 days" },
+      { id: 5, name: "Dell Inspiron 14 (Ryzen 5, 8GB RAM)", brand: "Dell", category: "Laptops", price: 44990, mrp: 52990, rating: 4.2, ratings: 2890, image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=600&q=80", highlights: ["14 inch FHD+ display", "AMD Ryzen 5", "8GB RAM", "512GB SSD"], delivery: "Free delivery in 2 days" },
+
+      // ── Audio ──
+      { id: 6, name: "boAt Rockerz 450 Bluetooth Headphones", brand: "boAt", category: "Audio", price: 1499, mrp: 3990, rating: 4.2, ratings: 45230, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80", highlights: ["15 hours playback", "40mm dynamic drivers", "Lightweight design", "Bluetooth v5.0"], delivery: "Free delivery by Tomorrow" },
+      { id: 7, name: "Sony WH-1000XM5 Wireless Headphones", brand: "Sony", category: "Audio", price: 26990, mrp: 34990, rating: 4.7, ratings: 8230, image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80", highlights: ["Industry-leading noise cancellation", "30 hour battery", "Multipoint connection", "Quick charge"], delivery: "Free delivery by Tomorrow" },
+      { id: 8, name: "JBL Flip 6 Bluetooth Speaker", brand: "JBL", category: "Audio", price: 9999, mrp: 14999, rating: 4.6, ratings: 12450, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80", highlights: ["IP67 waterproof", "12 hour battery", "Bold JBL sound", "PartyBoost compatible"], delivery: "Free delivery by Tomorrow" },
+      { id: 9, name: "Apple AirPods Pro (2nd Gen)", brand: "Apple", category: "Audio", price: 21990, mrp: 26900, rating: 4.7, ratings: 15600, image: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=600&q=80", highlights: ["Active noise cancellation", "Adaptive transparency", "MagSafe charging case", "Up to 6 hours playback"], delivery: "Free delivery by Tomorrow" },
+
+      // ── Wearables ──
+      { id: 10, name: "Noise ColorFit Pro 4 Smartwatch", brand: "Noise", category: "Wearables", price: 2999, mrp: 9999, rating: 4.1, ratings: 23400, image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80", highlights: ["1.72 inch display", "Bluetooth calling", "100+ sports modes", "7 day battery"], delivery: "Free delivery by Tomorrow" },
+      { id: 11, name: "Apple Watch Series 9 (GPS, 41mm)", brand: "Apple", category: "Wearables", price: 39900, mrp: 42900, rating: 4.6, ratings: 3120, image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80", highlights: ["Always-on Retina display", "S9 SiP", "Blood oxygen sensor", "18 hour battery"], delivery: "Free delivery by Tomorrow" },
+
+      // ── Men's Fashion ──
+      { id: 12, name: "Roadster Men Solid Casual Shirt", brand: "Roadster", category: "Men's Fashion", price: 599, mrp: 1999, rating: 4.0, ratings: 18230, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80", highlights: ["100% cotton", "Button-down collar", "Slim fit", "Machine washable"], delivery: "Free delivery by Tomorrow" },
+      { id: 13, name: "Levi's Men 511 Slim Fit Jeans", brand: "Levi's", category: "Men's Fashion", price: 2199, mrp: 3999, rating: 4.3, ratings: 7650, image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80", highlights: ["Slim fit", "Mid-rise", "Stretchable denim", "Machine wash"], delivery: "Free delivery by Tomorrow" },
+
+      // ── Footwear ──
+      { id: 14, name: "Nike Air Zoom Pegasus 40", brand: "Nike", category: "Footwear", price: 8999, mrp: 11995, rating: 4.5, ratings: 4320, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80", highlights: ["React foam midsole", "Breathable mesh upper", "Zoom Air units", "Rubber outsole"], delivery: "Free delivery by Tomorrow" },
+
+      // ── Women's Fashion ──
+      { id: 15, name: "Anouk Women Printed Kurta", brand: "Anouk", category: "Women's Fashion", price: 799, mrp: 2499, rating: 4.1, ratings: 9820, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80", highlights: ["Pure cotton", "Printed pattern", "Straight fit", "Machine wash"], delivery: "Free delivery by Tomorrow" },
+      { id: 16, name: "Libas Women A-Line Dress", brand: "Libas", category: "Women's Fashion", price: 1299, mrp: 3999, rating: 4.2, ratings: 5640, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80", highlights: ["Floral print", "A-line fit", "Knee length", "Machine wash"], delivery: "Free delivery by Tomorrow" },
+
+      // ── Home & Furniture ──
+      { id: 17, name: "Modern Ceramic Coffee Mug Set", brand: "Servewell", category: "Home & Furniture", price: 549, mrp: 1499, rating: 4.4, ratings: 3210, image: "https://images.unsplash.com/photo-1514228742587-6b1558fcf93a?auto=format&fit=crop&w=600&q=80", highlights: ["Set of 6 mugs", "Premium ceramic", "Microwave safe", "Dishwasher safe"], delivery: "Free delivery by Tomorrow" },
+      { id: 18, name: "Scandinavian Style Desk Lamp", brand: "Woodness", category: "Home & Furniture", price: 1799, mrp: 3499, rating: 4.3, ratings: 2150, image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80", highlights: ["Warm LED light", "Adjustable arm", "Wood finish", "Energy efficient"], delivery: "Free delivery by Tomorrow" }
+    ];
+
+    /* ═══════════════════════════════════════════════════════════
+       STATE
+    ═══════════════════════════════════════════════════════════ */
+    const state = {
+      view: "home",          // home | listing | detail | cart
+      category: null,        // filter by category
+      query: "",             // search query
+      sort: "relevance",     // relevance | price-asc | price-desc | rating
+      productId: null,       // for detail page
+      cart: loadCart()       // [{ id, qty }]
+    };
+
+    /* ═══════════════════════════════════════════════════════════
+       HELPERS
+    ═══════════════════════════════════════════════════════════ */
+    function loadCart() {
+      try {
+        return JSON.parse(localStorage.getItem("fk-cart")) || [];
+      } catch { return []; }
+    }
+    function saveCart() {
+      localStorage.setItem("fk-cart", JSON.stringify(state.cart));
+    }
+    function findProduct(id) {
+      return CATALOG.find(p => p.id === Number(id));
+    }
+    function money(n) {
+      return "₹" + n.toLocaleString("en-IN");
+    }
+    function discountPct(p) {
+      return Math.round(((p.mrp - p.price) / p.mrp) * 100);
+    }
+    function cartCount() {
+      return state.cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════════════════ */
+    function goHome() {
+      state.view = "home";
+      state.category = null;
+      state.query = "";
+      document.getElementById("searchInput").value = "";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goCategory(cat) {
+      state.view = "listing";
+      state.category = cat;
+      state.query = "";
+      document.getElementById("searchInput").value = "";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goSearch(query) {
+      state.view = "listing";
+      state.category = null;
+      state.query = query.trim();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goDetail(id) {
+      state.view = "detail";
+      state.productId = Number(id);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goCart() {
+      state.view = "cart";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CART ACTIONS
+    ═══════════════════════════════════════════════════════════ */
+    function addToCart(id) {
+      const existing = state.cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      saveCart();
+      updateCartCount();
+      showToast("Added to cart ✓");
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      saveCart();
+      updateCartCount();
+      render();
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(i => i.id !== id);
+      saveCart();
+      updateCartCount();
+      render();
+      showToast("Removed from cart");
+    }
+
+    function updateCartCount() {
+      document.getElementById("cartCount").textContent = cartCount();
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       VIEWS
+    ═══════════════════════════════════════════════════════════ */
+    function productCardHTML(p) {
+      return `
+        <div class="product-card" data-product="${p.id}">
+          <div class="product-img">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h4>${p.brand}</h4>
+            <div class="product-name">${p.name}</div>
+            <div class="product-rating">
+              <span class="rating-badge">${p.rating} ★</span>
+              <span class="rating-count">(${p.ratings.toLocaleString("en-IN")})</span>
+            </div>
+            <div class="product-price">
+              <span class="price">${money(p.price)}</span>
+              <span class="mrp">${money(p.mrp)}</span>
+              <span class="off">${discountPct(p)}% off</span>
+            </div>
+            <button class="card-add-btn" data-add="${p.id}">Add to Cart</button>
+          </div>
+        </div>`;
+    }
+
+    function renderHome() {
+      const topProducts = CATALOG.slice(0, 8);
+      return `
+        <div class="categories-strip">
+          <button class="cat-chip" data-cat="Mobiles">📱 Mobiles</button>
+          <button class="cat-chip" data-cat="Laptops">💻 Laptops</button>
+          <button class="cat-chip" data-cat="Audio">🎧 Audio</button>
+          <button class="cat-chip" data-cat="Wearables">⌚ Wearables</button>
+          <button class="cat-chip" data-cat="Men's Fashion">👔 Men's Fashion</button>
+          <button class="cat-chip" data-cat="Women's Fashion">👗 Women's Fashion</button>
+          <button class="cat-chip" data-cat="Footwear">👟 Footwear</button>
+          <button class="cat-chip" data-cat="Home & Furniture">🛋️ Home & Furniture</button>
+        </div>
+
+        <div class="banner">
+          <div class="banner-inner">
+            <div class="banner-copy">
+              <div class="banner-eyebrow">Big Saving Days · Live Now</div>
+              <h2>Shop the finest brands<br/>at unbeatable prices</h2>
+              <p>Up to 80% off on Mobiles, Fashion, Audio & more</p>
+              <button class="btn-primary" data-action="explore">Explore Now →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h3>Best of Electronics</h3>
+            <button class="link" data-cat="Audio">View All →</button>
+          </div>
+          <div class="product-grid">
+            ${CATALOG.filter(p => ["Mobiles","Laptops","Audio","Wearables"].includes(p.category)).slice(0,4).map(productCardHTML).join("")}
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h3>Fashion Top Deals</h3>
+            <button class="link" data-cat="Men's Fashion">View All →</button>
+          </div>
+          <div class="product-grid">
+            ${CATALOG.filter(p => ["Men's Fashion","Women's Fashion","Footwear"].includes(p.category)).slice(0,4).map(productCardHTML).join("")}
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h3>Trending Products</h3>
+            <button class="link" data-action="explore">View All →</button>
+          </div>
+          <div class="product-grid">
+            ${topProducts.map(productCardHTML).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderListing() {
+      let list = CATALOG.slice();
+
+      if (state.category) {
+        list = list.filter(p => p.category === state.category);
+      }
+      if (state.query) {
+        const q = state.query.toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+        );
+      }
+
+      // Sorting
+      if (state.sort === "price-asc") list.sort((a,b) => a.price - b.price);
+      if (state.sort === "price-desc") list.sort((a,b) => b.price - a.price);
+      if (state.sort === "rating") list.sort((a,b) => b.rating - a.rating);
+
+      const title = state.query
+        ? `Search results for "${state.query}"`
+        : state.category || "All Products";
+
+      const brands = [...new Set(list.map(p => p.brand))];
+
+      return `
+        <div class="listing-layout">
+          <aside class="filters">
+            <h3>Filters</h3>
+            <div class="filter-group">
+              <h4>Brand</h4>
+              ${brands.map(b => `<label><input type="checkbox" value="${b}" data-brand-filter> ${b}</label>`).join("")}
+            </div>
+            <div class="filter-group">
+              <h4>Customer Rating</h4>
+              <label><input type="radio" name="rating" value="4" data-rating-filter> 4★ & above</label>
+              <label><input type="radio" name="rating" value="3" data-rating-filter> 3★ & above</label>
+              <label><input type="radio" name="rating" value="0" data-rating-filter> All</label>
+            </div>
+          </aside>
+
+          <section class="listing-main">
+            <div class="listing-head">
+              <h2>${title}</h2>
+              <span>${list.length} item${list.length !== 1 ? "s" : ""}</span>
+              <select id="sortSelect">
+                <option value="relevance" ${state.sort==="relevance"?"selected":""}>Sort by: Relevance</option>
+                <option value="price-asc" ${state.sort==="price-asc"?"selected":""}>Price: Low to High</option>
+                <option value="price-desc" ${state.sort==="price-desc"?"selected":""}>Price: High to Low</option>
+                <option value="rating" ${state.sort==="rating"?"selected":""}>Customer Rating</option>
+              </select>
+            </div>
+
+            <div class="product-grid" id="listingGrid">
+              ${list.length === 0
+                ? `<div class="empty">😕 No products found for your search.<br/>Try a different keyword or category.</div>`
+                : list.map(productCardHTML).join("")}
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function renderDetail() {
+      const p = findProduct(state.productId);
+      if (!p) return `<div class="empty">Product not found.</div>`;
+
+      return `
+        <div class="detail-layout">
+          <button class="back-btn" data-action="back">← Back</button>
+
+          <div class="detail-images">
+            <img src="${p.image}" alt="${p.name}" />
+          </div>
+
+          <div class="detail-info">
+            <h1>${p.name}</h1>
+            <div class="detail-rating">
+              <span class="rating-badge">${p.rating} ★</span>
+              <span class="rating-count">${p.ratings.toLocaleString("en-IN")} ratings</span>
+            </div>
+            <div class="detail-price">
+              <span class="price">${money(p.price)}</span>
+              <span class="mrp">${money(p.mrp)}</span>
+              <span class="off">${discountPct(p)}% off</span>
+            </div>
+            <div class="detail-delivery">✓ ${p.delivery}</div>
+            <div class="detail-actions">
+              <button class="btn-orange" data-add="${p.id}">Add to Cart</button>
+              <button class="btn-orange" data-action="buy-now" data-id="${p.id}">Buy Now</button>
+            </div>
+
+            <div class="detail-highlights">
+              <h3>Highlights</h3>
+              <ul>
+                ${p.highlights.map(h => `<li>${h}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="detail-desc">
+              <h3>Description</h3>
+              <p>${p.name} from ${p.brand} — a quality product designed to give you the best value for your money. Comes with all standard manufacturer warranties and is eligible for free delivery as mentioned above.</p>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderCart() {
+      if (state.cart.length === 0) {
+        return `
+          <div class="empty-cart">
+            <div class="emoji">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added anything yet.</p>
+            <button class="btn-primary" data-action="explore">Start Shopping</button>
+          </div>`;
+      }
+
+      let subtotal = 0;
+      let totalMrp = 0;
+
+      const itemsHTML = state.cart.map(item => {
+        const p = findProduct(item.id);
+        if (!p) return "";
+        subtotal += p.price * item.qty;
+        totalMrp += p.mrp * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${p.image}" alt="${p.name}" />
+            <div class="cart-item-info">
+              <h3>${p.name}</h3>
+              <div class="cart-brand">${p.brand}</div>
+              <div class="cart-item-bottom">
+                <div class="qty">
+                  <button data-dec="${p.id}">−</button>
+                  <span>${item.qty}</span>
+                  <button data-inc="${p.id}">+</button>
+                </div>
+                <div class="product-price">
+                  <span class="price">${money(p.price * item.qty)}</span>
+                  <span class="mrp">${money(p.mrp * item.qty)}</span>
+                  <span class="off">${discountPct(p)}% off</span>
+                </div>
+                <button class="remove" data-remove="${p.id}">Remove</button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      const totalDiscount = totalMrp - subtotal;
+      const delivery = subtotal > 500 ? 0 : 40;
+      const total = subtotal + delivery;
+
+      return `
+        <div class="cart-layout">
+          <div class="cart-items">
+            ${itemsHTML}
+          </div>
+          <aside class="cart-summary">
+            <h3>PRICE DETAILS</h3>
+            <div class="summary-row">
+              <span>Price (${cartCount()} item${cartCount()!==1?"s":""})</span>
+              <span>${money(totalMrp)}</span>
+            </div>
+            <div class="summary-row">
+              <span>Discount</span>
+              <span class="green">− ${money(totalDiscount)}</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Charges</span>
+              <span class="${delivery===0?"green":""}">${delivery===0?"FREE":money(delivery)}</span>
+            </div>
+            <div class="summary-total">
+              <span>Total Amount</span>
+              <span>${money(total)}</span>
+            </div>
+            <button class="btn-orange" data-action="checkout">Place Order</button>
+          </aside>
+        </div>`;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MAIN RENDER
+    ═══════════════════════════════════════════════════════════ */
+    function render() {
+      const app = document.getElementById("app");
+      let html = "";
+      switch (state.view) {
+        case "home":    html = renderHome(); break;
+        case "listing": html = renderListing(); break;
+        case "detail":  html = renderDetail(); break;
+        case "cart":    html = renderCart(); break;
+      }
+      app.innerHTML = html;
+      updateCartCount();
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       EVENT LISTENERS
+    ═══════════════════════════════════════════════════════════ */
+
+    // Brand / logo click → home
+    document.getElementById("brandLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      goHome();
+    });
+
+    // Cart button
+    document.getElementById("cartBtn").addEventListener("click", goCart);
+
+    // Search
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const q = document.getElementById("searchInput").value.trim();
+      if (q) goSearch(q);
+    });
+    document.getElementById("searchInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const q = e.target.value.trim();
+        if (q) goSearch(q);
+      }
+    });
+
+    // Global click delegation on the app root
+    document.getElementById("app").addEventListener("click", (e) => {
+      // Category chip
+      const chip = e.target.closest(".cat-chip");
+      if (chip) { goCategory(chip.dataset.cat); return; }
+
+      // View All / Explore
+      if (e.target.matches("[data-action='explore']")) {
+        state.view = "listing";
+        state.category = null;
+        state.query = "";
+        render();
+        return;
+      }
+
+      // Category link in section-head
+      if (e.target.matches(".link[data-cat]")) {
+        goCategory(e.target.dataset.cat);
+        return;
+      }
+
+      // Back button
+      if (e.target.matches("[data-action='back']")) {
+        if (state.category || state.query) state.view = "listing";
+        else state.view = "home";
+        render();
+        return;
+      }
+
+      // Add to cart
+      const addBtn = e.target.closest("[data-add]");
+      if (addBtn) {
+        e.stopPropagation();
+        addToCart(Number(addBtn.dataset.add));
+        return;
+      }
+
+      // Buy now
+      if (e.target.matches("[data-action='buy-now']")) {
+        const id = Number(e.target.dataset.id);
+        addToCart(id);
+        goCart();
+        return;
+      }
+
+      // Quantity buttons in cart
+      const inc = e.target.closest("[data-inc]");
+      if (inc) { changeQty(Number(inc.dataset.inc), 1); return; }
+
+      const dec = e.target.closest("[data-dec]");
+      if (dec) { changeQty(Number(dec.dataset.dec), -1); return; }
+
+      const rem = e.target.closest("[data-remove]");
+      if (rem) { removeFromCart(Number(rem.dataset.remove)); return; }
+
+      // Checkout
+      if (e.target.matches("[data-action='checkout']")) {
+        showToast("🎉 Order placed! (demo)");
+        state.cart = [];
+        saveCart();
+        updateCartCount();
+        setTimeout(goHome, 1000);
+        return;
+      }
+
+      // Product card click → detail
+      const card = e.target.closest(".product-card");
+      if (card) {
+        goDetail(card.dataset.product);
+      }
+    });
+
+    // Sort select (delegated change event on app)
+    document.getElementById("app").addEventListener("change", (e) => {
+      if (e.target.id === "sortSelect") {
+        state.sort = e.target.value;
+        render();
+      }
+    });
+
+    /* ═══════════════════════════════════════════════════════════
+       INIT
+    ═══════════════════════════════════════════════════════════ */
+    render();
+  </script>
+</body>
+</html>
